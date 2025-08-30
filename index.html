@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+  :root{
+    --bg:#f7faff;
+    --card:#ffffff;
+    --ink:#2a2a2a;
+    --muted:#6b7280;
+    --accent:#6c63ff;         /* soft purple */
+    --accent-2:#8ec5ff;       /* soft blue  */
+    --chip:#eef4ff;           /* very light chip bg */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Top nav (buttons show panels) */
+  .nav{
+    position:sticky; top:0; z-index:30;
+    background:#fff; box-shadow:0 8px 20px rgba(20,40,120,.06);
+    padding:.6rem .8rem; display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;
+  }
+  .nav button{
+    display:flex; align-items:center; gap:.5rem;
+    padding:.55rem .9rem; border-radius:10px; border:1px solid #e8ecff;
+    background:linear-gradient(180deg,#ffffff,#f8fbff);
+    color:#374151; font-weight:600; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav button:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(22,100,255,.12)}
+  .nav button.active{border-color:var(--accent); box-shadow:0 0 0 3px rgba(108,99,255,.15)}
+
+  /* Hero — image, then name, then one horizontal "nearby" row */
+  .hero{
+    padding:48px 18px 28px;
+    background:linear-gradient(135deg,#eaf2ff 0%, #f4edff 100%);
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  .avatar{
+    width:160px; height:160px; border-radius:50%;
+    border:6px solid #fff; box-shadow:0 10px 30px rgba(0,0,0,.08);
+    object-fit:cover; background:#ddd;
+    animation:pop .7s ease both;
+  }
+  @keyframes pop{from{transform:scale(.9); opacity:0} to{transform:scale(1); opacity:1}}
+
+  .name{margin:.9rem 0 0; font-size:clamp(28px,4vw,36px); font-weight:800; color:#2f2a80}
+  .role{margin:.25rem 0 .6rem; font-size:clamp(16px,2.4vw,18px); color:var(--muted)}
+  .cursor{display:inline-block; width:10px; background:transparent; border-left:2px solid #6c63ff; margin-left:4px; animation:blink 1s step-end infinite}
+  @keyframes blink{50%{border-color:transparent}}
+
+  /* Horizontal "nearby" contact row (NOT stacked) */
+  .contact-row{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:.6rem;
+  }
+  .chip{
+    display:flex; align-items:center; gap:.5rem;
+    background:var(--chip); border:1px solid #dde7ff; color:#1f2937;
+    padding:.5rem .7rem; border-radius:999px; font-size:.95rem;
+    box-shadow:0 2px 8px rgba(20,40,120,.06);
+  }
+  .chip i{color:var(--accent)}
+
+  /* Stats with animated numbers */
+  .stats{
+    display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin:18px 0 6px;
+  }
+  .stat{
+    background:var(--card); border:1px solid #eef2ff; border-radius:14px;
+    padding:14px 18px; min-width:160px;
+    box-shadow:0 8px 24px rgba(20,40,120,.06);
+  }
+  .stat .num{font-size:26px; font-weight:800; color:#2f2a80}
+  .stat .label{color:var(--muted); font-size:.9rem}
+
+  /* Content area (panels) */
+  .container{max-width:1000px; margin:18px auto 44px; padding:0 14px}
+  .panel{
+    display:none; background:var(--card); border:1px solid #eef2ff; border-radius:18px;
+    padding:22px; box-shadow:0 10px 30px rgba(20,40,120,.07);
+    transform:translateY(12px); opacity:0;
+  }
+  .panel.active{display:block; animation:fadeSlide .45s ease forwards}
+  @keyframes fadeSlide{to{transform:translateY(0); opacity:1}}
+
+  .section-title{
+    display:flex; align-items:center; gap:.6rem; color:#2f2a80; margin:8px 0 14px;
+  }
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;
+  }
+  .card{
+    background:#ffffff; border:1px solid #eef2ff; border-radius:14px; padding:16px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 8px 18px rgba(20,40,120,.08)}
+  .btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:linear-gradient(180deg,#ffffff,#f8fbff);
+    border:1px solid #e8ecff; border-radius:10px; padding:.5rem .75rem;
+    font-weight:600; color:#334155;
+  }
+  .btn:hover{box-shadow:0 6px 14px rgba(22,100,255,.12)}
+</style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <img class="avatar" src="C:\Users\divya\OneDrive\Documents\Hemat2.jpg" alt="Profile photo (replace with yours)" />
+    <div class="name">Hema T</div>
+    <div class="role">
+      <span id="typed">Web Developer</span><span class="cursor"></span>
+    </div>
+
+    <!-- NEARBY horizontal chips (not stacked) -->
+    <div class="contact-row">
+      <div class="chip"><i class="fa-solid fa-phone"></i><span>+91 8838213660</span></div>
+      <div class="chip"><i class="fa-solid fa-envelope"></i><span>hematamil04@gmail.com</span></div>
+      <div class="chip"><i class="fa-solid fa-location-dot"></i><span>vadipatti,Madurai</span></div>
+      <a class="chip" href="www.linkedin.com/in/hema-t-ec-student-00b261269" target="_blank"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+    </div>
+
+    
+  </header>
+
+  <!-- NAV BUTTONS -->
+  <div class="nav" id="nav">
+    <button class="active" data-panel="home"><i class="fa-solid fa-house"></i>Home</button>
+    <button data-panel="about"><i class="fa-solid fa-user"></i>About</button>
+    <button data-panel="skills"><i class="fa-solid fa-code"></i>Skills</button>
+    <button data-panel="education"><i class="fa-solid fa-graduation-cap"></i>Education</button>
+    <button data-panel="experience"><i class="fa-solid fa-briefcase"></i>Experience</button>
+    <button data-panel="projects"><i class="fa-solid fa-diagram-project"></i>Projects</button>
+    <button data-panel="certificates"><i class="fa-solid fa-certificate"></i>Certificates</button>
+    <button data-panel="achievements"><i class="fa-solid fa-trophy"></i>Achievements</button>
+    <button data-panel="contact"><i class="fa-solid fa-address-book"></i>Contact</button>
+  </div>
+
+  <!-- CONTENT PANELS -->
+  <main class="container">
+    <section id="panel-home" class="panel active">
+      <h3 class="section-title"><i class="fa-solid fa-house"></i> Home</h3>
+      <div class="card">Welcome to my portfolio! Use the buttons above to view sections.</div>
+    </section>
+
+    <section id="panel-about" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-user"></i> About Me</h3>
+      <div class="card">I am a Software Developer with a strong interest in solving real-world problems through technology. I have knowledge of programming, software development tools, and technical concepts. Along with my technical skills, I bring creativity, leadership qualities, and the ability to work well in a team.
+      I enjoy learning new technologies, building projects, and finding efficient solutions that save time and improve productivity. I am self-driven, adaptable, and passionate about growing as a developer while contributing to meaningful projects</div>
+    </section>
+
+    <section id="panel-skills" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-code"></i> Skills</h3>
+      <div class="grid">
+        <div class="card"><strong>Frontend</strong><br/>HTML, CSS, JavaScript</div>
+        <div class="card"><strong>Frameworks</strong><br/>React,Bootstrap (basics)</div>
+        <div class="card"><strong>Backend</strong><br/>Java,Python</div>
+        <div class="card"><strong>DB</strong><br/> SQL</div>
+      </div>
+    </section>
+
+    <section id="panel-education" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+      <div class="card"><ul>B.E Electronic And Communication Engineering – PSNA College Of Engineering And Technology (2022–2026)</ul>
+      <ul>Thaai Matric Hr.Sec.School 10th -92.6% (2020) </ul>
+       <ul>Thaai Matric Hr.Sec.School 12th -87.5% (2022) </ul></div>
+    </section>
+
+    <section id="panel-experience" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> Experience</h3>
+      <div class="grid">
+        <div class="card"><strong>Astrowebsolution</strong><br/>webdeveloper intern (2024)</div>
+        <div class="card"><strong>CodeAlpha</strong><br/>Python Programming Intern</div>
+        <div class="card"><strong>Wilson</strong><br/>Full Stack Developer Intern</div>
+      </div>
+    </section>
+
+    <section id="panel-projects" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-diagram-project"></i> Projects</h3>
+      <div class="grid">
+        <div class="card">
+          <strong>Portfolio Site</strong><br/>Responsive, animated.<br/>
+          <a class="btn" href="https://github.com/yourusername/project1" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+        <div class="card">
+          <strong>AppointmentSystem</strong><br/>Java Spring<br/>
+          <a class="btn" href="https://github.com/hema-tamilmaran/appointment-system" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+         <div class="card">
+          <strong>TravelChatbot</strong><br/>Python<br/>
+          <a class="btn" href="https://github.com/hema-tamilmaran/travel-chatbot" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+        <div class="card">
+          <strong>Banking-System</strong><br/>Java<br/>
+          <a class="btn" href="https://github.com/hema-tamilmaran/Banking-System" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-certificates" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-certificate"></i> Certificates</h3>
+      <div class="grid">
+        <div class="card">
+          <strong>SQL(Intermediate)</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\SQL.jpg" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+        <div class="card">
+          <strong>Devops on AWS</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\AWS D.jpg" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+        <div class="card">
+          <strong>Data Sceince and Analytics</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\certificate (2).pdf" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+        <div class="card">
+          <strong>Data Engineer & Big Data</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\GuviCertification - 25T3gJ731417o2QG2f.png" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+        <div class="card">
+          <strong>Machine Learning</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\MS.jpg" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+        <div class="card">
+          <strong>Cloud Computing</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\cloud.jpg" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+         <div class="card">
+          <strong>Java</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\java.jpg" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+        <div class="card">
+          <strong>AWS</strong><br/>
+          <a class="btn" href="C:\Users\divya\Downloads\AWS.jpg" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-achievements" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-trophy"></i> Achievements</h3>
+      <div class="card">Winner – College Hackathon 2024 • Top 5 – Code Sprint</div>
+    </section>
+
+    <section id="panel-contact" class="panel">
+      <h3 class="section-title"><i class="fa-solid fa-address-book"></i> Contact</h3>
+      <div class="card">
+        <p><i class="fa-solid fa-phone"></i> +91 8838213660</p>
+        <p><i class="fa-solid fa-envelope"></i> hematamil04@gmail.com</p>
+        <p><i class="fa-solid fa-location-dot"></i> Vadipatti,Madurai</p>
+        <p><i class="fa-brands fa-linkedin"></i> <a href= "https://www.linkedin.com/in/hema-t-ec-student-00b261269" target="_blank">linkedin.com/in/yourprofile</a></p>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // 1) Nav buttons show one panel below (no scrolling jump)
+  const nav = document.getElementById('nav');
+  const buttons = [...nav.querySelectorAll('button')];
+  const panels = {
+    home: document.getElementById('panel-home'),
+    about: document.getElementById('panel-about'),
+    skills: document.getElementById('panel-skills'),
+    education: document.getElementById('panel-education'),
+    experience: document.getElementById('panel-experience'),
+    projects: document.getElementById('panel-projects'),
+    certificates: document.getElementById('panel-certificates'),
+    achievements: document.getElementById('panel-achievements'),
+    contact: document.getElementById('panel-contact'),
+  };
+
+  function showPanel(key){
+    Object.values(panels).forEach(p=>p.classList.remove('active'));
+    panels[key].classList.add('active');
+    buttons.forEach(b=>b.classList.toggle('active', b.dataset.panel===key));
+    // smooth scroll a little to the content container
+    panels[key].scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  nav.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-panel]');
+    if(!btn) return;
+    showPanel(btn.dataset.panel);
+  });
+
+  // 2) Typing effect for role
+  const roles = ["Web Developer","Frontend Engineer","UI Enthusiast"];
+  const typed = document.getElementById('typed');
+  let r=0, i=0, erasing=false;
+
+  function typeLoop(){
+    const word = roles[r];
+    if(!erasing){
+      typed.textContent = word.slice(0, i+1);
+      i++;
+      if(i===word.length){ erasing=true; setTimeout(typeLoop, 1200); return; }
+      setTimeout(typeLoop, 80);
+    }else{
+      typed.textContent = word.slice(0, i-1);
+      i--;
+      if(i===0){ erasing=false; r=(r+1)%roles.length; setTimeout(typeLoop, 250); return; }
+      setTimeout(typeLoop, 40);
+    }
+  }
+  typeLoop();
+
+  // 3) Animated counters (stats in hero)
+  const nums = document.querySelectorAll('.stat .num');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.max(1, Math.round(target/60));
+        const tick = ()=>{ 
+          cur += step; if(cur>target) cur=target;
+          el.textContent = cur;
+          if(cur<target) requestAnimationFrame(tick);
+        };
+        tick();
+        io.unobserve(el);
+      }
+    });
+  }, {threshold: .6});
+  nums.forEach(n=>io.observe(n));
+
+  // Default panel: home
+  showPanel('home');
+</script>
+</body>
+</html>
